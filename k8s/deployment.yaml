@@ -1,0 +1,37 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: flowboard
+  namespace: default
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: flowboard
+
+  template:
+    metadata:
+      labels:
+        app: flowboard
+
+    spec:
+      containers:
+        - name: flowboard
+          image: 2300032985/flowboard:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80
+              name: http
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
